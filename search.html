@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🍇 Plant Disease Detection - Search</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="search-page">
+
+  <!-- Navbar -->
+  <nav class="site-nav" role="navigation" aria-label="Main navigation">
+    <h2 class="brand">🍇 Plant Detection</h2>
+    <ul class="nav-list">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="search.html" class="nav-link active">Search</a></li>
+    </ul>
+  </nav>
+
+  <div class="scroll-banner" aria-hidden="true">
+    🌾 <span>AI-Powered Crop Disease Detection — Field-first & Lightweight</span>
+  </div>
+
+  <main class="container upload-wrap">
+    <section class="upload-box" aria-labelledby="upload-heading">
+      <h2 id="upload-heading">🔍 Upload an Image to Predict</h2>
+
+      <label for="cropImage" class="file-upload-label" id="fileLabel">
+        <input type="file" id="cropImage" accept="image/*" class="visually-hidden">
+        <span class="choose-text">Choose Image</span>
+      </label>
+
+      <div class="file-info">
+        <img id="previewImg" src="" alt="Image preview" class="preview" />
+        <div class="file-meta">
+          <div id="fileName" class="file-name">No image selected</div>
+          <div class="actions">
+            <button id="predictBtn" class="btn btn-primary" style="display:none;">Predict</button>
+            <button id="clearBtn" class="btn btn-ghost">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="result" class="result-area" aria-live="polite">Results will appear here once backend responds.</div>
+
+      <a href="index.html" class="btn back-home">🏠 Back to Home</a>
+    </section>
+  </main>
+
+  <script>
+    // keep your same endpoints/logic but improved UI handling
+    const fileInput = document.getElementById("cropImage");
+    const previewImg = document.getElementById("previewImg");
+    const resultDiv = document.getElementById("result");
+    const fileNameSpan = document.getElementById("fileName");
+    const predictBtn = document.getElementById("predictBtn");
+    const clearBtn = document.getElementById("clearBtn");
+
+    const BASE_URL = "http://127.0.0.1:8000"; // unchanged
+    let fileToPredict = null;
+
+    // show placeholder preview background when none
+    previewImg.style.display = "none";
+    previewImg.style.maxWidth = "320px";
+    previewImg.style.borderRadius = "10px";
+
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files[0];
+      if (file) {
+        previewImg.src = URL.createObjectURL(file);
+        previewImg.style.display = "block";
+        fileNameSpan.textContent = file.name;
+        fileToPredict = file;
+        predictBtn.style.display = "inline-block";
+      } else {
+        fileNameSpan.textContent = "No image selected";
+        previewImg.style.display = "none";
+        fileToPredict = null;
+        predictBtn.style.display = "none";
+      }
+    });
+
+    clearBtn.addEventListener("click", () => {
+      fileInput.value = "";
+      fileToPredict = null;
+      previewImg.src = "";
+      previewImg.style.display = "none";
+      fileNameSpan.textContent = "No image selected";
+      predictBtn.style.display = "none";
+      resultDiv.innerHTML = "Results will appear here once backend responds.";
+    });
+
+    async function uploadImage() {
+      if (!fileToPredict) {
+        alert("Please choose an image first!");
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("file2", fileToPredict); // kept unchanged
+
+      resultDiv.innerHTML = '<div class="muted">🔄 Connecting to backend...</div>';
+      predictBtn.disabled = true;
+
+      try {
+        const response = await fetch(`${BASE_URL}/Grape`, {
+          method: "POST",
+          body: formData,
+        });
+
+        if (!response.ok) throw new Error(`Server error: ${response.status}`);
+
+        const data = await response.json();
+
+        if (data.class === "not_a_leaf") {
+          resultDiv.innerHTML = `<div class="suggestion-box error-box">
+              ⚠️ Invalid Image<br>
+              Please upload a clear image of a single leaf.
+            </div>`;
+        } else if (data.class === "Healthy") {
+          resultDiv.innerHTML = `<div class="suggestion-box healthy-box">
+            ✅ Prediction: <strong>${data.class}</strong><br>
+            Confidence: ${(data.confidence * 100).toFixed(2)}%<br>
+            🌱 Suggestion: ${data.suggestion}
+            </div>`;
+        } else {
+          resultDiv.innerHTML = `<div class="suggestion-box disease-box">
+            ⚠️ Prediction: <strong>${data.class}</strong><br>
+            Confidence: ${(data.confidence * 100).toFixed(2)}%<br>
+            💊 Suggested Treatment: ${data.suggestion}
+            </div>`;
+        }
+
+      } catch (error) {
+        resultDiv.innerHTML = `<div class="suggestion-box error-box">
+            ❌ Error: Could not connect to the backend server. Please try again later.
+          </div>`;
+      } finally {
+        fileInput.value = "";
+        fileToPredict = null;
+        predictBtn.disabled = false;
+        predictBtn.style.display = "none";
+      }
+    }
+
+    // wire predict button to same function name (keeps your previous onclick if used)
+    predictBtn.addEventListener('click', uploadImage);
+
+    // also allow Enter key when file input focused
+    fileInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && fileToPredict) uploadImage();
+    });
+  </script>
+
+</body>
+</html>

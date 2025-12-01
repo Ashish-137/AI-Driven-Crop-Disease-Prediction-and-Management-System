@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🍇 Plant Disease Detection - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="home-page">
+
+  <video autoplay muted loop class="video-background">
+    <source src="video/16685-274413239_tiny.mp4" type="video/mp4">
+  </video>
+  <div class="overlay"></div>
+
+  <nav class="site-nav">
+    <h2 class="brand">🍇 Plant Detection</h2>
+    <ul class="nav-list">
+      <li><a href="index.html" class="nav-link active">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="search.html" class="nav-link">Search</a></li>
+    </ul>
+  </nav>
+
+  <div class="scroll-banner">
+    🌾 <span>AI-Powered Crop Disease Detection — Field-ready, Lightweight & Accurate</span>
+  </div>
+
+  <header class="home-container">
+    <div class="hero-card">
+      <div class="hero-left">
+        <h1>Plant Disease Detection</h1>
+        <p class="lead">Detect leaf diseases quickly with an AI-powered model — upload a photo and get guidance.</p>
+        <div class="cta-row">
+          <a href="search.html" class="btn btn-primary">🔍 Go to Search</a>
+          <a href="about.html" class="btn btn-ghost">Learn More</a>
+        </div>
+        <ul class="quick-features">
+          <li>🌱 Field-friendly UI</li><li>⚡ Fast inference</li><li>🧾 Actionable suggestions</li>
+        </ul>
+      </div>
+
+      <figure class="hero-right">
+        <img src="video/raj.png" class="hero-image">
+        <figcaption class="hero-caption">Mobile-first design for field use</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <main>
+    <section class="container info-section">
+      <h2>How it works</h2>
+      <p>Take a clear photo of a leaf, upload it, and our model identifies disease and suggests actions.</p>
+      <ol class="process-list">
+        <li>Capture leaf photo</li><li>Upload on Search page</li><li>Get diagnosis & suggestions</li>
+      </ol>
+    </section>
+
+    <section class="container features">
+      <h2>Key Features</h2>
+      <div class="features-grid">
+        <article class="card small"><h3>High Accuracy</h3><p>Trained on leaf image datasets.</p></article>
+        <article class="card small"><h3>Fast Results</h3><p>Optimized for quick feedback.</p></article>
+        <article class="card small"><h3>Practical Guidance</h3><p>Actionable disease remedies.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container small">
+      <p>© <span id="year-home">2025</span> Plant Disease Detection • Built for learning</p>
+    </div>
+  </footer>
+
+  <script>document.getElementById("year-home").textContent=new Date().getFullYear();</script>
+
+</body>
+</html>
